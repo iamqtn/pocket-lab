@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2b2d42">
+  <meta name="description" content="Des jeux homebrew Nintendo DS et DSi, créés avec passion.">
+  <title>POCKET LAB — Jeux homebrew DS & DSi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topline"><span>POCKET LAB</span><span>HOMEBREW GAMES / NINTENDO DS & DSi</span><span class="status"><i></i> INDÉPENDANT & GRATUIT</span></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Pocket Lab, accueil"><span class="brand-mark">P<span>·</span>L</span><span>POCKET LAB</span></a>
+    <nav><a href="#games">Les jeux</a><a href="#about">Le labo</a><a class="nav-cta" href="#games">Explorer <b>↗</b></a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> PETITS ÉCRANS, GRANDES IDÉES</p>
+        <h1>Du jeu.<br><em>Du pixel.</em><br>Du plaisir.</h1>
+        <p class="hero-intro">Un petit atelier indépendant dédié aux jeux homebrew Nintendo DS et DSi. Des projets faits avec passion, à découvrir et à télécharger gratuitement.</p>
+        <a class="button button-primary" href="#games">Découvrir les jeux <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="Illustration décorative de console portable">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="pixel-spark spark-a">✳</div><div class="pixel-spark spark-b">✦</div>
+        <div class="console">
+          <div class="console-top"><div class="screen"><div class="screen-sun"></div><div class="screen-hill hill-one"></div><div class="screen-hill hill-two"></div><div class="screen-label">INSERT<br>COIN</div></div></div>
+          <div class="console-hinge"></div>
+          <div class="console-bottom"><div class="dpad"><i></i></div><div class="console-buttons"><i>A</i><i>B</i></div><div class="speaker"></div></div>
+        </div>
+        <div class="art-caption">FIG. 001 — THE PLAYGROUND</div>
+      </div>
+      <div class="hero-index"><span>01 / 03</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="games-section" id="games">
+      <div class="section-head"><div><p class="eyebrow">01 — LA COLLECTION</p><h2>Nos jeux<span class="accent">.</span></h2></div><p class="section-note">Des expériences originales<br>pour Nintendo DS & DSi.</p></div>
+      <div class="filters"><span class="filter-label">CATALOGUE</span><button class="filter active" data-filter="all">Tous <small>02</small></button><button class="filter" data-filter="available">Disponibles</button><button class="filter" data-filter="soon">En préparation</button></div>
+      <div class="game-grid" id="gameGrid"></div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-number">02</div><div><p class="eyebrow">02 — LE LABO</p><h2>Fait avec passion.<br><em>Joué partout.</em></h2></div>
+      <div class="about-text"><p>Pocket Lab est un petit espace pour imaginer, fabriquer et partager des jeux homebrew sur Nintendo DS et DSi.</p><p>Pas de grande production, juste des idées, du code et l'envie de faire vivre ces consoles autrement.</p><a href="mailto:hello@pocketlab.example" class="text-link">Nous contacter <span>↗</span></a></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">P<span>·</span>L</span><span>POCKET LAB</span></a><span>© 2026 POCKET LAB — FAN-MADE / NON AFFILIÉ À NINTENDO</span><a href="admin/" class="back-top">ADMIN ↗</a><a href="#top" class="back-top">RETOUR EN HAUT ↑</a></footer>
+
+  <div class="detail-overlay" id="detailOverlay" aria-hidden="true">
+    <article class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="close-detail" id="closeDetail" aria-label="Fermer">×</button>
+      <div id="detailContent"></div>
+    </article>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="games.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

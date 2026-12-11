@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2b2d42"><title>Administration — Pocket Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <header class="site-header"><a class="brand" href="../"><span class="brand-mark">P<span>·</span>L</span><span>POCKET LAB / ADMIN</span></a><a class="back-top" href="../">← RETOUR AU SITE</a></header>
+  <main class="admin-wrap">
+    <section class="admin-heading"><p class="eyebrow">ESPACE PRIVÉ — POCKET LAB</p><h1>Gestion des jeux<span>.</span></h1><p>Ajoute, modifie ou retire un jeu du catalogue sans toucher au code.</p></section>
+    <section id="setupNotice" class="admin-notice"><strong>Configuration requise</strong><p>Connecte ton projet Supabase en renseignant <code>supabase-config.js</code>, puis exécute le fichier <code>supabase-setup.sql</code> dans l'éditeur SQL Supabase. Le guide README explique les étapes.</p></section>
+    <section id="loginPanel" class="admin-box" hidden>
+      <h2>Connexion administrateur</h2><form id="loginForm" class="admin-form">
+        <label for="email">ADRESSE E-MAIL</label><input id="email" type="email" autocomplete="username" required placeholder="ton@email.com">
+        <label for="password">MOT DE PASSE</label><input id="password" type="password" autocomplete="current-password" required placeholder="••••••••">
+        <button class="button button-primary" type="submit">Se connecter <span>↗</span></button><p class="form-message" id="loginMessage"></p>
+      </form>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="admin-toolbar"><div><p class="eyebrow">TABLEAU DE BORD</p><h2>Ton catalogue</h2></div><button id="logoutBtn" class="admin-secondary">Déconnexion</button></div>
+      <div class="admin-box">
+        <div class="form-title-row"><h2 id="editorTitle">Ajouter un jeu</h2><span class="private-tag">ADMIN</span></div>
+        <form id="gameForm" class="admin-form" enctype="multipart/form-data">
+          <input type="hidden" id="gameId">
+          <div class="admin-fields">
+            <div><label for="title">NOM DU JEU *</label><input id="title" required maxlength="70" placeholder="Flutter Beak"></div>
+            <div><label for="slug">IDENTIFIANT URL *</label><input id="slug" required pattern="[a-z0-9-]+" placeholder="flutter-beak"><small>Minuscules, chiffres et tirets uniquement.</small></div>
+            <div><label for="genre">GENRE</label><input id="genre" placeholder="ARCADE / RÉFLEXES"></div>
+            <div><label for="platform">PLATEFORME</label><input id="platform" value="Nintendo DS / DSi"></div>
+            <div><label for="version">VERSION</label><input id="version" placeholder="v1.0.0"></div>
+            <div><label for="year">ANNÉE</label><input id="year" type="number" min="2000" max="2100" value="2026"></div>
+            <div><label for="status">STATUT</label><select id="status"><option value="available">Disponible</option><option value="soon">En préparation</option></select></div>
+            <div><label for="controls">COMMANDES</label><input id="controls" placeholder="Bouton A / écran tactile"></div>
+          </div>
+          <label for="description">DESCRIPTION COURTE *</label><textarea id="description" rows="2" required maxlength="220" placeholder="Une phrase pour présenter le jeu."></textarea>
+          <label for="longDescription">DESCRIPTION DÉTAILLÉE</label><textarea id="longDescription" rows="4" placeholder="Présente le jeu aux visiteurs..."></textarea>
+          <div class="admin-fields">
+            <div><label for="coverFile">JAQUETTE / VISUEL *</label><input id="coverFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small>PNG, JPG ou WebP — conseillé : 800 × 600 px.</small><div id="coverPreview" class="file-preview"></div></div>
+            <div><label for="screensFiles">CAPTURES D'ÉCRAN</label><input id="screensFiles" type="file" accept="image/png,image/jpeg,image/webp" multiple><small>Tu peux en sélectionner plusieurs.</small><div id="screensPreview" class="file-list"></div></div>
+          </div>
+          <label for="romFile">FICHIER DU JEU (.NDS)</label><input id="romFile" type="file" accept=".nds,application/octet-stream"><small>Le fichier sera stocké et le bouton de téléchargement ajouté automatiquement.</small>
+          <label for="credits">CRÉDITS</label><input id="credits" value="Pocket Lab">
+          <div class="publish-row"><label class="publish-toggle"><input id="published" type="checkbox" checked> Publier immédiatement sur le site</label><button class="button button-primary" type="submit" id="saveBtn">Publier le jeu <span>↗</span></button></div>
+          <p id="saveMessage" class="form-message"></p>
+          <button type="button" id="cancelEdit" class="admin-secondary" hidden>Annuler la modification</button>
+        </form>
+      </div>
+      <div class="admin-box catalogue-box"><h2>Jeux existants</h2><div id="adminGames" class="admin-games"><p>Chargement...</p></div></div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../supabase-config.js"></script><script src="../supabase-client.js"></script><script src="admin.js"></script>
+</body></html>
